@@ -1,0 +1,90 @@
+{
+  "logistic_regression": {
+    "outer": {
+      "chb01": {
+        "C": 0.1
+      },
+      "chb03": {
+        "C": 0.1
+      },
+      "chb05": {
+        "C": 0.1
+      },
+      "chb08": {
+        "C": 0.1
+      },
+      "chb10": {
+        "C": 1.0
+      }
+    },
+    "final": {
+      "C": 0.1
+    }
+  },
+  "svm_rbf": {
+    "outer": {
+      "chb01": {
+        "C": 1.0
+      },
+      "chb03": {
+        "C": 1.0
+      },
+      "chb05": {
+        "C": 0.5
+      },
+      "chb08": {
+        "C": 1.0
+      },
+      "chb10": {
+        "C": 1.0
+      }
+    },
+    "final": {
+      "C": 1.0
+    }
+  },
+  "random_forest": {
+    "outer": {
+      "chb01": {
+        "max_depth": null
+      },
+      "chb03": {
+        "max_depth": null
+      },
+      "chb05": {
+        "max_depth": null
+      },
+      "chb08": {
+        "max_depth": null
+      },
+      "chb10": {
+        "max_depth": 12
+      }
+    },
+    "final": {
+      "max_depth": null
+    }
+  },
+  "xgboost": {
+    "outer": {
+      "chb01": {
+        "max_depth": 6
+      },
+      "chb03": {
+        "max_depth": 3
+      },
+      "chb05": {
+        "max_depth": 3
+      },
+      "chb08": {
+        "max_depth": 6
+      },
+      "chb10": {
+        "max_depth": 3
+      }
+    },
+    "final": {
+      "max_depth": 3
+    }
+  }
+}

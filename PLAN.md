@@ -28,7 +28,11 @@
   - [x] Add fold-scoped scaling and class-weighted logistic regression, RBF SVM, Random Forest, and XGBoost.
   - [x] Produce per-fold and averaged baseline metrics from one command.
   - [x] Acceptance: synthetic split/model tests pass; no random window split is used.
-- [ ] Phase 5: evaluation and tuning.
+- [x] Phase 5: evaluation and tuning.
+  - [x] Add window and seizure metrics, false alarms per hour and detection latency.
+  - [x] Select hyperparameters using nested patient grouped validation.
+  - [x] Save final models, held-out predictions, feature importance and feature family ablations.
+  - [x] Compare all four algorithms in reports and figures and pass synthetic tests.
 - [ ] Phase 6: post-processing and real-time simulation.
 - [ ] Phase 7: robustness and hardware integration.
 - [ ] Phase 8: report and defence.
