@@ -4,6 +4,7 @@ data:
   interim_dir: "data/interim"
   processed_dir: "data/processed"
   figures_dir: "reports/figures"
+  baseline_results_file: "reports/phase4/baseline_results.csv"
   annotations_file: "data/interim/annotations.csv"
   windows_file: "data/interim/windows.parquet"
   features_file: "data/processed/features.parquet"
@@ -19,6 +20,32 @@ step_s: 2.0
 seizure_overlap_threshold: 0.5
 welch_segment_s: 2.0
 feature_batch_size: 512
+random_state: 42
+evaluation:
+  include_leave_one_seizure_out: true
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+  svm_rbf:
+    C: 1.0
+    gamma: scale
+    cache_size_mb: 1024
+    negative_to_positive_ratio: 10
+  random_forest:
+    n_estimators: 200
+    max_depth: null
+    min_samples_leaf: 1
+    n_jobs: -1
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: -1
+    tree_method: hist
+    eval_metric: logloss
 feature_bands:
   delta: [0.5, 4.0]
   theta: [4.0, 8.0]
