@@ -1,0 +1,10 @@
+data/
+models/
+EEG Project CHB-MIT Files/
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/

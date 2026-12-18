@@ -1,0 +1,30 @@
+# EEG Seizure Detection Pipeline Plan
+
+## Phase 0: Setup
+- [x] Create project layout, package, environment setup and dependencies.
+- [x] Add configuration, data/model ignores and package import smoke test.
+- [x] Acceptance: `pytest` passes in the project environment.
+
+## Phase 1: Data and annotations
+- [x] Parse summary files into one row per seizure or seizure-free recording.
+- [x] Load one named EDF channel (preferred and fallback) in microvolts.
+- [x] Create an exploration notebook with seizure highlight and patient counts.
+- [x] Acceptance: annotation counts match summaries; notebook executes; report missing channels.
+
+## Phase 2: Preprocessing and windowing
+- [x] Add resampling, bandpass and notch filters with causal modes.
+- [x] Add 4 s windows, 2 s step, seizure-overlap labels and start times.
+- [x] Build windows for all configured EDF files and report class balance.
+- [x] Acceptance: synthetic window/label/filter tests pass.
+
+## Phase 3: Features
+- [x] Extract spectral and time-domain features; save metadata and features to Parquet.
+- [x] Add synthetic feature tests and a seizure/non-seizure plot script.
+- [x] Acceptance: all features finite; artifact exists; distributions plotted.
+
+## Later phases
+- [ ] Phase 4: grouped splits and baseline models.
+- [ ] Phase 5: evaluation and tuning.
+- [ ] Phase 6: post-processing and real-time simulation.
+- [ ] Phase 7: robustness and hardware integration.
+- [ ] Phase 8: report and defence.

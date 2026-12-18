@@ -1,0 +1,27 @@
+patients: [chb01, chb03, chb05, chb08, chb10]
+data:
+  raw_dir: "EEG Project CHB-MIT Files"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  figures_dir: "reports/figures"
+  annotations_file: "data/interim/annotations.csv"
+  windows_file: "data/interim/windows.parquet"
+  features_file: "data/processed/features.parquet"
+channel: "FP1-F7"
+fallback_channel: "T7-P7"
+target_fs: 250
+bandpass: [0.5, 40.0]
+notch: 50.0
+filter_order: 4
+notch_quality_factor: 30.0
+window_s: 4.0
+step_s: 2.0
+seizure_overlap_threshold: 0.5
+welch_segment_s: 2.0
+feature_batch_size: 512
+feature_bands:
+  delta: [0.5, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+  gamma: [30.0, 40.0]
