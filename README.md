@@ -34,3 +34,11 @@ Each outer fold holds out one patient. Hyperparameters are selected by mean PR-A
 Event evaluation issues each decision at the end of its four-second window. A seizure is detected when a positive decision falls within its annotated interval. Consecutive positive decisions form one alarm, and an alarm with no decision inside a seizure counts as false. False alarms per hour use the union of observed window intervals as monitoring time. Latency measures the time from seizure onset to the first positive decision within the interval. XGBoost feature importance uses the final model's normalized gain. The ablation results remove each configured feature family and retrain XGBoost in each outer fold.
 
 Signal processing and window-label tests use synthetic signals. Model evaluation must use patient-grouped splits; never randomly split neighboring windows.
+
+## Phase 6 operating points
+
+Run `python -m eegseizure.phase6` to rebuild causal features and evaluate grouped operating points. The first run reads the local EDFs and can take considerable time. Fold scores are cached under `data/interim/phase6_cache/`. Run `python -m eegseizure.phase6_report` to generate the readable results summary.
+
+The reports in `reports/phase6/` include per-patient and pooled event metrics, fold-specific training-selected thresholds and fixed-threshold curves. Figures in `reports/figures/phase6/` show operating curves and selected recordings. See [the methods](reports/phase6/methodology.md) for event definitions, protocols, normalisation and limitations.
+
+Run `python -m eegseizure.phase6_inspect` to export alarm locations for the inspection patients, then regenerate the report. The completed experiment used a refined threshold grid after an initial coarse sweep. The local `phase6_resweep` command reuses verified score caches when the original configuration snapshot is available. A fresh `phase6` run uses the current grid directly.

@@ -33,6 +33,11 @@
   - [x] Select hyperparameters using nested patient grouped validation.
   - [x] Save final models, held-out predictions, feature importance and feature family ablations.
   - [x] Compare all four algorithms in reports and figures and pass synthetic tests.
-- [ ] Phase 6: post-processing and real-time simulation.
+- [x] Phase 6: post-processing, operating points and context.
+  - [x] Evaluate merged alarm events with a refractory period and non-seizure exposure.
+  - [x] Select budget thresholds on grouped training scores and report held-out curves.
+  - [x] Compare causal smoothing, voting, hysteresis, context and quality variants.
+  - [x] Report patient-level results, inspect alarm locations and pass synthetic tests.
+  - [x] Recommend a candidate for the Phase 7 real-time simulation.
 - [ ] Phase 7: robustness and hardware integration.
 - [ ] Phase 8: report and defence.

@@ -81,3 +81,28 @@ feature_bands:
   alpha: [8.0, 13.0]
   beta: [13.0, 30.0]
   gamma: [30.0, 40.0]
+phase6:
+  worker_threads: 4
+  inspection_budget: 5
+  report_dir: reports/phase6
+  figures_dir: reports/figures/phase6
+  cache_dir: data/interim/phase6_cache
+  causal_features_file: data/processed/phase6_causal_features.parquet
+  refractory_s: 60
+  early_detection_s: 10
+  false_alarm_budgets: [10, 5, 2, 1]
+  thresholds: [0.0, 0.000001, 0.00001, 0.0001, 0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.975, 0.99, 0.995, 0.999, 0.9995, 0.9999, 0.99999, 0.999999, 0.9999999, 0.99999999, 0.999999999, 1.0, 1.01]
+  moving_average_windows: [1, 2, 3, 5]
+  k_of_n: [[1, 2], [2, 2], [2, 3], [3, 5]]
+  hysteresis_off_ratio: 0.8
+  context_lags: [1, 2, 5]
+  context_seconds: [30, 60]
+  quality:
+    flat_std_uv: 0.5
+    amplitude_uv: 250.0
+    mains_ratio: 0.2
+    mains_band_hz: [48.0, 52.0]
+  resample_kaiser_beta: 5.0
+  resample_half_length_factor: 10
+  calibration_folds: 2
+  inspect_patients: [chb08, chb10]
