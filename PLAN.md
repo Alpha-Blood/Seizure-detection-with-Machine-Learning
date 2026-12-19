@@ -40,4 +40,13 @@
   - [x] Report patient-level results, inspect alarm locations and pass synthetic tests.
   - [x] Recommend a candidate for the Phase 7 real-time simulation.
 - [ ] Phase 7: robustness and hardware integration.
-- [ ] Phase 8: report and defence.
+  - [x] Compare baseline and augmented XGBoost on grouped clean and perturbed recordings.
+  - [x] Implement stateful streaming and verify agreement with causal file processing.
+  - [x] Add the proposed UNO R4 stream, serial decoder and recording tools.
+  - [x] Test synthetic signals and serial frames.
+  - [ ] Calibrate BioAmp gain, offset and ADC reference on the physical system.
+  - [ ] Evaluate device-specific quantisation and perform approved live signal-quality checks.
+- [x] Phase 8: reporting.
+  - [x] Write the technical report with results, limitations and future work.
+  - [x] Create a plain-language project guide.
+  - [x] Link the supporting tables, figures and hardware status.

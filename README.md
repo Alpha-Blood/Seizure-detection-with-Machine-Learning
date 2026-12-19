@@ -1,5 +1,9 @@
 # EEG seizure detection research pipeline
 
+Start with the [plain-language project guide](project.md) and [technical report](reports/phase8/project_report.md) for the methods, results and limitations.
+
+The project code is available under the [MIT License](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the review process. Dataset and third-party terms remain separate.
+
 Single-channel CHB-MIT research pipeline for an academic proof of concept. This is not a medical device.
 
 ## Setup
@@ -42,3 +46,13 @@ Run `python -m eegseizure.phase6` to rebuild causal features and evaluate groupe
 The reports in `reports/phase6/` include per-patient and pooled event metrics, fold-specific training-selected thresholds and fixed-threshold curves. Figures in `reports/figures/phase6/` show operating curves and selected recordings. See [the methods](reports/phase6/methodology.md) for event definitions, protocols, normalisation and limitations.
 
 Run `python -m eegseizure.phase6_inspect` to export alarm locations for the inspection patients, then regenerate the report. The completed experiment used a refined threshold grid after an initial coarse sweep. The local `phase6_resweep` command reuses verified score caches when the original configuration snapshot is available. A fresh `phase6` run uses the current grid directly.
+
+## Phase 7 robustness and streaming
+
+Run `python -m eegseizure.phase7` after building the Phase 6 causal features. It compares baseline and augmented XGBoost with patient-held-out clean and perturbed recordings. Training-only grouped predictions select the 2/hour operating point. Results and figures are saved under `reports/phase7/` and `reports/figures/phase7/`. Cached features and fitted models stay in ignored directories.
+
+Run `python -m eegseizure.simulate` to compare chunked streaming with independent causal file processing. Add `--augmented` for the augmented model or `--edf PATH` to select a local recording. The final simulation model is fitted on all five patients, so this check measures implementation equivalence.
+
+The proposed UNO R4 sketch is in `firmware/uno_r4_stream/`. See [hardware status and safety checks](reports/phase7/hardware.md). After approved hardware setup and calibration, set the port, gain and offset in `phase7.hardware`. Install the optional serial dependency with `python -m pip install -e ".[hardware]"`, then use `python -m eegseizure.live`. The recording utility supports `python -m eegseizure.record capture --seconds 30 --condition rest --output data/interim/rest.npz` and `python -m eegseizure.record inspect data/interim/rest.npz`. Keep personal recordings under `data/`.
+
+ADC quantisation in augmentation requires a calibrated input-referred range. Set both `phase7.augmentation.adc_bits` and `adc_half_range_uv` to enable the symmetric approximation. Physical acquisition and seizure validation remain unverified.

@@ -1,0 +1,11 @@
+{
+  "file": "chb08_02.edf",
+  "training": "baseline",
+  "windows": 1799,
+  "alarms": 3,
+  "max_score_error": 0.0,
+  "votes_match": true,
+  "alarms_match": true,
+  "passed": true,
+  "stream_compute_s": 18.88443200000006
+}

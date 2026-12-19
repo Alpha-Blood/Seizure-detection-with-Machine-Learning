@@ -8,3 +8,9 @@ __pycache__/
 .pytest_cache/
 .coverage
 .ipynb_checkpoints/
+reports/phase8/*_guide.md
+*.edf
+*.bdf
+*.joblib
+*.parquet
+*.npz

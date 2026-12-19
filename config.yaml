@@ -106,3 +106,36 @@ phase6:
   resample_half_length_factor: 10
   calibration_folds: 2
   inspect_patients: [chb08, chb10]
+phase7:
+  hardware:
+    board: Arduino UNO R4
+    port: null
+    baud_rate: 115200
+    sample_fs: 250
+    adc_bits: 14
+    adc_reference_v: 5.0
+    gain: null
+    offset_v: null
+    read_bytes: 256
+    timeout_s: 1.0
+  model_file: models/phase7/xgboost_causal.joblib
+  report_dir: reports/phase7
+  figures_dir: reports/figures/phase7
+  cache_dir: data/interim/phase7
+  streaming_chunk_s: 1.0
+  voting_k: 3
+  voting_n: 5
+  false_alarm_budget: 2
+  equivalence_tolerance: 0.000001
+  worker_threads: 4
+  augmentation:
+    noise_std_uv: 5.0
+    drift_amplitude_uv: 15.0
+    drift_hz: 0.1
+    mains_amplitude_uv: 10.0
+    mains_hz: 50.0
+    amplitude_scale_range: [0.8, 1.2]
+    adc_bits: null
+    adc_half_range_uv: null
+    train_seed: 4101
+    test_seed: 4102
